@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quick Quiz</title>
+    <style>
+        body { margin: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; background: #021a37; color: #e8eef5; font-family: Arial, sans-serif; text-align: center; }
+        .quiz-container { width: min(450px, 90vw); padding: 25px; border-radius: 12px; background: #0d3460; box-shadow: 0 10px 30px rgba(30, 144, 255, 0.2); }
+        h2 { color: #aee1ff; margin-bottom: 20px; }
+        .question { font-size: 18px; margin-bottom: 20px; }
+        .options button {
+            display: block; width: 100%; padding: 12px; margin-bottom: 10px;
+            font-size: 16px; font-weight: 600; cursor: pointer; border: none;
+            border-radius: 8px; background: #1e90ff; color: #021a37; transition: background 0.2s;
+        }
+        .options button:hover { background: #00bfff; }
+        .options button.correct { background: #6aff8a; color: #021a37; }
+        .options button.wrong { background: #ff5252; color: white; }
+        #result { margin-top: 20px; font-size: 20px; font-weight: bold; }
+        #nextBtn { margin-top: 20px; padding: 10px 20px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; background: #00bfff; color: #021a37; border:none; }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h2>Embedded Systems Quick Quiz</h2>
+        <div id="question-container">
+            <p class="question" id="question-text">Loading question...</p>
+            <div class="options" id="options-container">
+                </div>
+        </div>
+        <div id="result"></div>
+        <button id="nextBtn" style="display:none;">Next Question</button>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "Which component stores data in a microcontroller?", options: ["CPU", "RAM/ROM", "I/O Ports", "Timer"], a: "RAM/ROM" },
+            { q: "What does VLSI stand for?", options: ["Very Large Scale Integration", "Vector Logic System Interface", "Virtual Line Signal Input", "Voltage Logic Switching Index"], a: "Very Large Scale Integration" },
+            { q: "The ESP32 microcontroller has built-in Wi-Fi and what other wireless protocol?", options: ["ZigBee", "LoRa", "Bluetooth", "NFC"], a: "Bluetooth" },
+            { q: "What is the primary function of an Op-Amp (Operational Amplifier)?", options: ["Current Source", "Voltage Amplification", "Digital Switching", "Frequency Generation"], a: "Voltage Amplification" },
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const resultDisplay = document.getElementById('result');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function loadQuestion() {
+            resultDisplay.textContent = '';
+            nextBtn.style.display = 'none';
+            optionsContainer.innerHTML = '';
+            
+            if (currentQuestionIndex >= questions.length) {
+                questionText.textContent = `Quiz Finished! You scored ${score} out of ${questions.length}.`;
+                return;
+            }
+
+            const currentQ = questions[currentQuestionIndex];
+            questionText.textContent = currentQ.q;
+
+            currentQ.options.forEach(option => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.onclick = () => checkAnswer(button, option, currentQ.a);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function checkAnswer(clickedButton, selectedAnswer, correctAnswer) {
+            const isCorrect = selectedAnswer === correctAnswer;
+            
+            // Disable all buttons
+            Array.from(optionsContainer.children).forEach(btn => btn.disabled = true);
+
+            if (isCorrect) {
+                clickedButton.classList.add('correct');
+                resultDisplay.textContent = 'Correct!';
+                score++;
+            } else {
+                clickedButton.classList.add('wrong');
+                // Highlight correct answer
+                Array.from(optionsContainer.children).find(btn => btn.textContent === correctAnswer).classList.add('correct');
+                resultDisplay.textContent = 'Wrong!';
+            }
+
+            nextBtn.style.display = 'block';
+            nextBtn.textContent = (currentQuestionIndex < questions.length - 1) ? 'Next Question' : 'View Score';
+        }
+
+        nextBtn.onclick = () => {
+            currentQuestionIndex++;
+            loadQuestion();
+        };
+
+        // Start the quiz
+        loadQuestion();
+    </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Memory Match</title>
+    <style>
+        body { margin: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; background: #021a37; color: #e8eef5; font-family: Arial, sans-serif; }
+        h2 { color: #aee1ff; margin-bottom: 20px; }
+        #game-board {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+            width: 400px; padding: 10px; border-radius: 10px;
+            background: #0d3460; box-shadow: 0 10px 30px rgba(30, 144, 255, 0.2);
+        }
+        .card {
+            width: 100%; height: 80px; display: flex; justify-content: center; align-items: center;
+            font-size: 30px; font-weight: bold; cursor: pointer; border-radius: 8px;
+            background: #1e90ff; color: transparent; user-select: none;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .card.flipped {
+            background: #e8eef5; color: #021a37; transform: rotateY(180deg);
+            pointer-events: none; /* Disable clicking while showing */
+        }
+        .card.match {
+            background: #6aff8a; color: #021a37; opacity: 0.9;
+        }
+        .card.flipped:not(.match) {
+            transform: rotateY(0deg); /* Counter-rotate text on flip */
+        }
+        #moves { margin-top: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h2>Memory Match</h2>
+    <div id="game-board"></div>
+    <div id="moves">Moves: 0</div>
+
+    <script>
+        const symbols = ['💻', '💾', '⚙️', '💡', '📡', '🔌', '🧲', '🔬'];
+        let gameCards = [...symbols, ...symbols].sort(() => 0.5 - Math.random());
+        const board = document.getElementById('game-board');
+        const movesDisplay = document.getElementById('moves');
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+
+        function createBoard() {
+            board.innerHTML = '';
+            gameCards.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+                card.setAttribute('data-symbol', symbol);
+                card.setAttribute('data-index', index);
+                card.textContent = symbol;
+                card.addEventListener('click', flipCard);
+                board.appendChild(card);
+            });
+        }
+
+        function flipCard(e) {
+            const clickedCard = e.target;
+            if (flippedCards.length < 2 && !clickedCard.classList.contains('flipped')) {
+                clickedCard.classList.add('flipped');
+                clickedCard.style.color = '#021a37'; // Make symbol visible
+                flippedCards.push(clickedCard);
+                
+                if (flippedCards.length === 2) {
+                    moves++;
+                    movesDisplay.textContent = `Moves: ${moves}`;
+                    setTimeout(checkForMatch, 800);
+                }
+            }
+        }
+
+        function checkForMatch() {
+            const [card1, card2] = flippedCards;
+            const symbol1 = card1.getAttribute('data-symbol');
+            const symbol2 = card2.getAttribute('data-symbol');
+
+            if (symbol1 === symbol2) {
+                // Match found
+                card1.classList.add('match');
+                card2.classList.add('match');
+                card1.style.color = card2.style.color = '#021a37';
+                card1.removeEventListener('click', flipCard);
+                card2.removeEventListener('click', flipCard);
+                matchedPairs++;
+                if (matchedPairs === symbols.length) {
+                    setTimeout(() => alert(`Congratulations! You won in ${moves} moves!`), 300);
+                }
+            } else {
+                // No match, flip back
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.style.color = card2.style.color = 'transparent'; // Hide symbol
+            }
+            flippedCards = [];
+        }
+
+        // Reset and start
+        createBoard();
+    </script>
+</body>
+</html>

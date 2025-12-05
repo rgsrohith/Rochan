@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ROCHAN | G. Rohith Portfolio</title>
+
+<style>
+  /* ====== BASE & BACKGROUND (RAW background - no blue overlay) ====== */
+  :root{
+    --primary: #00bfff;
+    --accent: #ff4785;
+    --card-bg: rgba(0,18,35,0.45);
+    --text: #e8f7ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text);
+    background: url("https://spacetransportation.esa.int/wp-content/uploads/2025/06/shutterstock_2474441791.jpg") no-repeat center center fixed;
+    background-size: cover;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* NOTE: removed any dark overlay - raw background shows through */
+
+  a{color:var(--primary);text-decoration:none}
+  .container{max-width:1100px;margin:0 auto;padding:20px}
+
+  /* ====== LOGIN VIEW ====== */
+  #loginView{
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;padding:24px;
+    background: transparent;
+  }
+  .login-card{
+    width:100%;max-width:420px;background: rgba(0,0,0,0.45);
+    padding:28px;border-radius:12px;text-align:center;backdrop-filter: blur(4px);
+    box-shadow:0 12px 40px rgba(0,0,0,0.6);
+  }
+  .brand{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:8px}
+  .brand img{width:70px;height:70px;border-radius:50%;border:2px solid var(--primary)}
+  .brand h1{color:var(--primary);font-size:26px;margin-left:6px}
+  .login-box{margin-top:12px}
+  .login-input{width:100%;padding:10px;border-radius:8px;border:none;margin:8px 0;background:rgba(255,255,255,0.06);color:var(--text)}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),#ff2b6a);color:#fff;padding:10px 16px;border:none;border-radius:8px;cursor:pointer;font-weight:700}
+  .small{font-size:13px;color:#cfe7ff;opacity:0.95;margin-top:10px}
+
+  /* ====== NAVBAR ====== */
+  header.site-header{
+    position:sticky;top:0;left:0;right:0;z-index:200;
+    background: rgba(0,0,0,0.18); /* slight glass so text readable but background visible */
+    backdrop-filter: blur(4px);
+    border-bottom:1px solid rgba(255,255,255,0.03);
+  }
+  .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+  .nav-left{display:flex;align-items:center;gap:12px}
+  .nav-left img{width:48px;height:48px;border-radius:50%;border:2px solid var(--primary)}
+  .site-title{font-weight:800;color:var(--primary);font-size:20px}
+  nav.nav{display:flex;gap:12px;align-items:center}
+  nav.nav a{color:var(--text);padding:8px 12px;border-radius:8px;font-weight:600}
+  nav.nav a:hover{background:rgba(0,191,255,0.06);color:#fff;cursor:pointer}
+
+  /* ====== HERO / HOME ====== */
+  section.hero{padding:70px 20px 30px}
+  .hero-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+  .hero-text{background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.06));padding:28px;border-radius:12px}
+  .hero-text h2{font-size:30px;color:#aee1ff;margin-bottom:8px}
+  .hero-text p{color:#cfe7ff;margin-bottom:16px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .cta-btn{display:inline-block;padding:12px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700;background:linear-gradient(90deg,var(--primary),#00a5ff);color:#001e3d}
+  .cta-btn.alt{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.06)}
+
+  .hero-side{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+  .games-panel{background:rgba(0,0,0,0.35);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+  .games-panel .title{font-weight:800;color:var(--primary);margin-bottom:8px;text-align:center}
+
+  .contribute{padding:14px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#ff2b6a);color:#fff;font-weight:800;border:none;cursor:pointer}
+
+  /* ====== PAGE SECTIONS ====== */
+  section.page-section{padding:44px 20px}
+  .section-inner{max-width:1000px;margin:0 auto;background:rgba(0,0,0,0.18);border-radius:12px;padding:20px 22px;box-shadow:0 8px 30px rgba(0,0,0,0.25)}
+  .section-inner h3{color:var(--primary);margin-bottom:10px}
+  .section-inner p, .section-inner li{color:#e0f6ff}
+
+  .project{margin-bottom:18px;padding-bottom:12px;border-bottom:1px dashed rgba(255,255,255,0.04)}
+  .project h4{color:#fff;margin-bottom:6px}
+  .project .meta{font-size:13px;color:#bfe9ff;margin-bottom:8px}
+
+  .resume-frame{width:100%;height:75vh;border-radius:8px;border:0;background:#fff}
+
+  /* games list like screenshot (big rounded cyan buttons) */
+  .games-modal-list{display:flex;flex-direction:column;gap:12px;padding:12px}
+  .game-large-btn{
+    background:linear-gradient(90deg,#14c9ff,#00bfff);
+    color:#001e3d;padding:14px;border-radius:12px;border:0;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);
+  }
+
+  /* contribute popup content */
+  .pay-options{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .pay-btn{padding:10px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+  .pay-btn.gpay{background:linear-gradient(90deg,#00bfff,#14d9ff);color:#001e3d}
+  .pay-btn.phonepe{background:linear-gradient(90deg,#7f2aff,#ff6ad5);color:#fff}
+  .copy-btn{background:rgba(255,255,255,0.06);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);cursor:pointer;color:var(--text)}
+
+  /* ====== POPUP MODAL (centered overlays) ====== */
+  .overlay{
+    display:none;position:fixed;inset:0;z-index:3000;
+    justify-content:center;align-items:center;padding:20px;
+    background: rgba(0,0,0,0.35); /* slight dim so popup readable but background still visible */
+  }
+  .overlay.show{display:flex}
+  .overlay .card{
+    width:100%;max-width:820px;background:rgba(0,10,20,0.85);border-radius:12px;padding:18px;position:relative;
+    box-shadow:0 18px 40px rgba(0,0,0,0.6);
+    animation: popIn .35s ease;
+  }
+  @keyframes popIn{from{transform:scale(0.96);opacity:0}to{transform:scale(1);opacity:1}}
+
+  .overlay .closeX{position:absolute;right:14px;top:10px;font-size:22px;color:var(--primary);cursor:pointer}
+  .overlay h2{color:var(--primary);margin-bottom:8px}
+
+  /* toast */
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:rgba(0,0,0,0.7);color:#fff;padding:10px 14px;border-radius:8px;display:none;z-index:4000}
+
+  /* responsive */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr;gap:18px}
+    .hero{padding:36px 12px}
+  }
+  @media (max-width:580px){
+    nav.nav{display:none} /* keep simple on small screens */
+  }
+</style>
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView">
+    <div class="login-card container">
+      <div class="brand">
+        <img src="https://ik.imagekit.io/xe5bov8h7d/profile/Untitled%20design.png?updatedAt=1756613577470" alt="logo">
+        <h1>ROCHAN</h1>
+      </div>
+      <p class="small">Welcome to G. Rohith’s portfolio — please login to continue.</p>
+
+      <div class="login-box" style="margin-top:18px">
+        <input id="email" class="login-input" type="email" placeholder="Your email" />
+        <input id="password" class="login-input" type="password" placeholder="Password" />
+        <div style="margin-top:10px">
+          <button id="loginBtn" class="btn-primary">Login</button>
+        </div>
+        <p class="small">(Enter any valid email and any password)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITE (hidden until login) -->
+  <div id="site" style="display:none">
+
+    <!-- NAV -->
+    <header class="site-header">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <img src="https://ik.imagekit.io/xe5bov8h7d/profile/Untitled%20design.png?updatedAt=1756613577470" alt="logo">
+          <div class="site-title">ROCHAN</div>
+        </div>
+
+        <nav class="nav">
+          <a href="#home" onclick="scrollToId('home')">Home</a>
+          <a href="#about" onclick="scrollToId('about')">About</a>
+          <a href="#projects" onclick="scrollToId('projects')">Projects</a>
+          <a href="#resume" onclick="scrollToId('resume')">Resume</a>
+          <a id="gamesNavBtn">Games</a>
+          <a href="#contact" onclick="scrollToId('contact')">Contact</a>
+          <a id="logout" href="#">Logout</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO / HOME -->
+    <section id="home" class="hero">
+      <div class="hero-inner container">
+        <div class="hero-text">
+          <h2>Hi 👋 I'm G. Rohith</h2>
+          <p>Electronics and Communication Engineering Student from Chennai — enthusiast in Embedded Systems, VLSI, and advanced hardware technologies.</p>
+
+          <div class="cta-row">
+            <button class="cta-btn" onclick="scrollToId('projects')">View Projects</button>
+            <button class="cta-btn alt" onclick="scrollToId('resume')">View Resume</button>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="games-panel">
+            <div class="title">contributions</div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+            
+        
+            </div>
+          </div>
+
+          <div style="margin-top:14px;text-align:center">
+            <button class="contribute" id="openContribute">💰 Contribute / Support</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page-section">
+      <div class="section-inner container">
+        <h3>About Me</h3>
+        <p>I am an enthusiast beginner interested in learning <strong>VLSI</strong> and <strong>Semiconductors</strong>. I love to explore and learn new software and skills, continually expanding my knowledge through hands-on practice. Currently, I am also actively learning about <strong>advanced hardware technologies</strong> and its practical applications.</p>
+
+        <h4 style="margin-top:16px;color:#bfe9ff">Core Expertise</h4>
+        <ul>
+          <li>Programming: C, C++</li>
+          <li>Networking & Tools: CISCO Packet Tracer</li>
+          <li>Design: UI and UX Modeling</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="page-section">
+      <div class="section-inner container">
+        <h3>Featured Projects</h3>
+
+        <div class="project">
+          <h4>1. Lip Reading Translator (Major Project)</h4>
+          <div class="meta">Objective: Detect and interpret lip movements and convert them into words.</div>
+          <p><strong>Abstract / Details:</strong> Designed a system that captures facial/lip region videos, processes the visual features using offline algorithms, and translates lip movements to text displayed on a connected mobile application. The approach focused on robust feature extraction, noise reduction, and lightweight offline classification to ensure operation without network dependency. Contributions included dataset preparation, algorithm optimization for real-time processing on edge hardware, and development of a simple mobile UI for the decoded text output.</p>
+          <p><strong>Technologies:</strong> Camera + image pre-processing, offline signal processing, mobile UI integration.</p>
+        </div>
+
+        <div class="project">
+          <h4>2. STR — Security Tracking Rugged Bag</h4>
+          <div class="meta">Objective: Real-time location tracking and theft detection for personal luggage.</div>
+          <p><strong>Abstract / Details:</strong> Developed a rugged smart bag using an ESP32 microcontroller, GPS module, magnetic reed switch for tamper detection, and a rechargeable battery power system. The device logs location data and transmits it to a mobile application via the Blynk cloud. On unauthorized opening (reed switch triggered), the system pushes immediate alerts to the app and logs events for later review. Emphasis was on low-power operation, reliable GPS fixes, and fail-safe alert behavior.</p>
+          <p><strong>Technologies:</strong> ESP32, GPS, reed switch, Blynk cloud, mobile app integration.</p>
+        </div>
+
+        <div class="project">
+          <h4>3. Smart Air Quality Monitoring System</h4>
+          <div class="meta">Objective: Comprehensive environmental monitoring for homes / small farms.</div>
+          <p><strong>Abstract / Details:</strong> Built a multi-sensor monitoring unit using ESP32, LM324 quad op-amp circuits for analog sensor interfacing, and sensors for humidity, VOC/air quality, temperature, light, and motion (PIR). The design aggregates sensor data, applies simple fusion and thresholds for alerts, and sends readings to a dashboard for visualization. Implemented local logging and optional cloud upload for historical analysis and alerts.</p>
+          <p><strong>Technologies:</strong> ESP32, LM324, environmental sensors (MQ-series / DHT / BMP / PIR), cloud dashboards.</p>
+        </div>
+
+        <div class="project">
+          <h4>4. Neuro-Assist: AI & IoT-Based Support System</h4>
+          <div class="meta">Objective: Assistive wearable + mobile system for individuals with Alzheimer's disease.</div>
+          <p><strong>Abstract / Details:</strong> Researched and prototyped a wearable device that combines location tracking, lightweight AI-based behavior alerts, and a mobile application for caregiver notifications. Hardware included an ESP32-based wearable with heartbeat/accelerometer sensors and GPS. AI modules were used for anomaly detection (e.g., unusual movement patterns) on edge or on a paired smartphone, reducing false alarms while maintaining privacy. The project emphasizes user safety, comfort, and reliable communication with caregivers.</p>
+          <p><strong>Technologies:</strong> ESP32 wearable, accelerometer, GPS, edge AI inference, mobile notifications.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME (embedded but opened via popup overlay) -->
+    <section id="resume" class="page-section">
+      <div class="section-inner container">
+        <h3>Resume</h3>
+        <p>Click "View Resume" below to open the resume in a popup overlay. (Download is also available there.)</p>
+        <div style="margin-top:10px;">
+          <button class="cta-btn" id="openResumePopup">View Resume</button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES (section shows general info; main UI via navbar popup) -->
+    <section id="games" class="page-section">
+      <div class="section-inner container">
+        <h3>Games</h3>
+        <p>Use the <strong>Games</strong> button in the navbar to open the games popup and choose a game to play.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+<section id="contact" class="page-section">
+  <div class="section-inner container">
+    <h3>Contact</h3>
+    <div class="contact-list">
+      <div>📞 Phone: <a href="tel:8148507642">8148507642</a></div>
+      <div>📧 Email: <a href="mailto:rgsrohith.be@gmail.com">rgsrohith.be@gmail.com</a></div>
+      <div>📍 Address: Plot No28/7, Tmm street, Vannandurai Thiruvanmiyur, Chennai 600100</div>
+      <div style="margin-top:10px"><a href="https://www.linkedin.com/in/rohith-ganeshan-6050a8301" target="_blank">LinkedIn Profile</a></div>
+
+      <!-- ⭐ Added Social Media Badges (NO other changes) -->
+      <div style="margin-top:20px;">
+        <div align="left">
+          <a href="https://www.instagram.com/g_rohith_2005?igsh=MTVkcW42c3EydG5lag==">
+            <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=E4405F&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="Instagram logo" />
+          </a>
+
+          <a href="mailto:rgsrohith.be@gmail.com">
+            <img src="https://img.shields.io/static/v1?message=Gmail&logo=gmail&label=&color=D14836&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="Gmail logo" />
+          </a>
+
+          <a href="https://www.linkedin.com/in/rohith-ganeshan-6050a8301?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">
+            <img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="LinkedIn logo" />
+          </a>
+        </div>
+      </div>
+      <!-- ⭐ End of added block -->
+      
+    </div>
+  </div>
+</section>
+
+
+    <footer class="site-footer container">
+      © G. ROHITH — ROCHAN — Electronics & Communication Engineering Student — Chennai
+    </footer>
+  </div>
+
+  <!-- ===== Popups (overlays) ===== -->
+
+  <!-- Games Popup (navbar Games button) -->
+  <div id="gamesOverlay" class="overlay" aria-hidden="true">
+    <div class="card">
+      <span class="closeX" onclick="closeOverlay('gamesOverlay')">&times;</span>
+      <h2>Play Games</h2>
+      <div class="games-modal-list">
+        <button class="game-large-btn" onclick="openGame('snake.html')">🐍 &nbsp; Snake</button>
+        <button class="game-large-btn" onclick="openGame('tic.html')">🎮 &nbsp; Tic Tac Toe</button>
+        <button class="game-large-btn" onclick="openGame('quiz.html')">❓ &nbsp; Quick Quiz</button>
+        <button class="game-large-btn" onclick="openGame('memory.html')">🧠 &nbsp; Memory Match</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Popup -->
+<div id="resumeOverlay" class="overlay" aria-hidden="true">
+  <div class="card">
+    <span class="closeX" onclick="closeOverlay('resumeOverlay')">&times;</span>
+    <h2>Resume</h2>
+
+    <div style="margin-bottom:10px;">
+      <a href="resume.pdf" download class="cta-btn" style="margin-right:10px">⬇️ Download</a>
+      <button class="cta-btn alt" onclick="document.getElementById('resumeFrame').scrollIntoView({behavior:'smooth'})">
+        Scroll to frame
+      </button>
+    </div>
+
+    <iframe id="resumeFrame" class="resume-frame" src="resume.pdf" title="Rohith Resume"></iframe>
+  </div>
+</div>
+
+
+  <!-- Contribute Popup -->
+  <div id="contributeOverlay" class="overlay" aria-hidden="true">
+    <div class="card">
+      <span class="closeX" onclick="closeOverlay('contributeOverlay')">&times;</span>
+      <h2>Contribute / Support</h2>
+      <p>Select a payment option below, or copy the number to paste in your UPI app:</p>
+      <div class="pay-options" style="margin-top:12px">
+        <button class="pay-btn gpay" onclick="openDial()">Open Dialer</button>
+        <button class="pay-btn phonepe" onclick="openDial()">Open Dialer</button>
+        <button class="copy-btn" onclick="copyNumber()">Copy Number</button>
+      </div>
+      <p style="margin-top:12px">Phone (UPI): <strong id="displayNumber">8148507642</strong></p>
+      <p style="font-size:13px;color:#cfe7ff;margin-top:6px">Tip: In GPay / PhonePe choose 'Pay or send' → enter the number and amount, then proceed.</p>
+    </div>
+  </div>
+
+  <!-- Simple toast -->
+  <div id="toast" class="toast">Copied</div>
+
+<script>
+  // ---------- LOGIN ----------
+  const loginBtn = document.getElementById('loginBtn');
+  loginBtn && loginBtn.addEventListener('click', () => {
+    const email = document.getElementById('email').value.trim();
+    const pass = document.getElementById('password').value.trim();
+    if (!email || email.indexOf('@') === -1) return alert('Please enter a valid email.');
+    if (!pass) return alert('Please enter a password.');
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('site').style.display = 'block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // ---------- LOGOUT ----------
+  document.getElementById('logout').addEventListener('click', (e)=>{
+    e.preventDefault();
+    document.getElementById('site').style.display = 'none';
+    document.getElementById('loginView').style.display = 'flex';
+    document.getElementById('email').value='';
+    document.getElementById('password').value='';
+  });
+
+  // ---------- NAV GAMES BUTTON wiring ----------
+  document.getElementById('gamesNavBtn').addEventListener('click', ()=>{
+    showOverlay('gamesOverlay');
+  });
+
+  // ---------- Popups functions ----------
+  function showOverlay(id){
+    const overlay = document.getElementById(id);
+    overlay.classList.add('show');
+    overlay.style.display = 'flex';
+    overlay.setAttribute('aria-hidden','false');
+  }
+  function closeOverlay(id){
+    const overlay = document.getElementById(id);
+    overlay.classList.remove('show');
+    overlay.style.display = 'none';
+    overlay.setAttribute('aria-hidden','true');
+  }
+
+  // open resume popup
+  document.getElementById('openResumePopup').addEventListener('click', ()=> showOverlay('resumeOverlay'));
+
+  // open contribute popup
+  document.getElementById('openContribute').addEventListener('click', ()=> showOverlay('contributeOverlay'));
+
+  // close overlays by clicking outside card
+  window.addEventListener('click', (e)=>{
+    ['gamesOverlay','resumeOverlay','contributeOverlay'].forEach(id=>{
+      const ol = document.getElementById(id);
+      if (ol && ol.style.display === 'flex' && e.target === ol) closeOverlay(id);
+    });
+  });
+
+  // ---------- games open in new tab ----------
+  function openGame(path){
+    // opens in new tab; user should place files in the same folder
+    window.open(path,'_blank');
+  }
+
+  // ---------- resume frame fix: make sure file name is "rohith_resume.pdf" in same folder ----------
+  // if resume not found, browser shows built-in PDF error - ensure file exists.
+
+  // ---------- contribute actions ----------
+  const number = '8148507642';
+  function copyNumber(){
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(number).then(()=> {
+        showToast('Number copied to clipboard');
+      }, ()=> {
+        fallbackCopy(number);
+      });
+    } else {
+      fallbackCopy(number);
+    }
+  }
+  function fallbackCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('Number copied to clipboard');
+  }
+  function showToast(msg){
+    const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block';
+    setTimeout(()=> t.style.display = 'none', 2200);
+  }
+  // open dialer (user asked to open dialer earlier)
+  function openDial(){ window.location.href = 'tel:' + number; }
+
+  // ---------- helpers ----------
+  function scrollToId(id){ const el = document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+
+  // keyboard: Esc closes overlays
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){
+      ['gamesOverlay','resumeOverlay','contributeOverlay'].forEach(id=>{
+        const ol = document.getElementById(id);
+        if(ol && ol.style.display === 'flex') closeOverlay(id);
+      });
+    }
+  });
+</script>
+</body>
+</html>
